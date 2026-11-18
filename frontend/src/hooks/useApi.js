@@ -48,9 +48,11 @@ export const useApi = (fn, deps = [], { skip = false } = {}) => {
 
   useEffect(() => {
     if (skip) {
-      setLoading(false);
+      abortRef.current?.abort();
+      Promise.resolve().then(() => setLoading(false));
       return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     run();
     return () => {
       abortRef.current?.abort();

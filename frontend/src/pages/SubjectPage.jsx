@@ -78,6 +78,18 @@ const SubjectPage = () => {
     );
   }, [setData]);
 
+  // Sync bookmark state
+  const handleBookmarkToggled = useCallback((id, isBookmarked) => {
+    setData((prev) =>
+      prev ? {
+        ...prev,
+        resources: prev.resources.map((r) =>
+          r._id === id ? { ...r, isBookmarked } : r
+        ),
+      } : prev
+    );
+  }, [setData]);
+
   // Remove deleted resource optimistically
   const handleDeleted = useCallback((id) => {
     setData((prev) =>
@@ -167,6 +179,7 @@ const SubjectPage = () => {
         loading={resourcesLoading}
         onUpvoted={handleUpvoted}
         onDeleted={handleDeleted}
+        onBookmarkToggled={handleBookmarkToggled}
         emptyAction={
           user ? (
             <Button onClick={() => setUploadOpen(true)}>

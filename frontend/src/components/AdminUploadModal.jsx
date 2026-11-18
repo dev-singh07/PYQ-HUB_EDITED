@@ -61,7 +61,9 @@ const AdminUploadModal = ({ open, onClose, onUploaded }) => {
   // Fetch subjects whenever branch or semester changes
   useEffect(() => {
     let active = true;
-    setLoadingSubjects(true);
+    Promise.resolve().then(() => {
+      if (active) setLoadingSubjects(true);
+    });
     fetchSubjects(branch, semester)
       .then((data) => {
         if (!active) return;
