@@ -24,16 +24,16 @@ export const initials = (name = '') =>
     .join('');
 
 export const TYPE_STYLES = {
-  PYQ:                 'bg-brand-50 text-brand-700 ring-1 ring-brand-200',
-  Notes:               'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-  Sessional:           'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
-  Syllabus:            'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
-  Assignment:          'bg-violet-50 text-violet-700 ring-1 ring-violet-200',
-  LabManual:           'bg-teal-50 text-teal-700 ring-1 ring-teal-200',
-  QuestionBank:        'bg-orange-50 text-orange-700 ring-1 ring-orange-200',
-  ImportantQuestions:  'bg-rose-50 text-rose-700 ring-1 ring-rose-200',
-  StudyMaterial:       'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-  Other:               'bg-slate-100 text-slate-600',
+  PYQ:                 'bg-[#18181B] text-[#FACC15] ring-1 ring-[#27272A]',
+  Notes:               'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200',
+  Sessional:           'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+  Syllabus:            'bg-sky-50 text-sky-800 ring-1 ring-sky-200',
+  Assignment:          'bg-violet-50 text-violet-800 ring-1 ring-violet-200',
+  LabManual:           'bg-teal-50 text-teal-800 ring-1 ring-teal-200',
+  QuestionBank:        'bg-orange-50 text-orange-800 ring-1 ring-orange-200',
+  ImportantQuestions:  'bg-rose-50 text-rose-800 ring-1 ring-rose-200',
+  StudyMaterial:       'bg-stone-100 text-stone-800 ring-1 ring-stone-200',
+  Other:               'bg-stone-100 text-stone-700 ring-1 ring-stone-200',
 };
 
 export const TYPE_LABELS = {
@@ -49,6 +49,17 @@ export const TYPE_LABELS = {
   Other:              'Other',
 };
 
+export const BRANCH_META = {
+  CSE:  { name: 'Computer Science', desc: 'Algorithms, OS, DBMS & Systems' },
+  IT:   { name: 'Information Tech', desc: 'Networks, Web & Software Engg.' },
+  ECE:  { name: 'Electronics & Comm.', desc: 'VLSI, Signals & Embedded' },
+  EE:   { name: 'Electrical Engg.', desc: 'Power, Machines & Control' },
+  ME:   { name: 'Mechanical Engg.', desc: 'Thermo, CAD & Manufacturing' },
+  CE:   { name: 'Civil Engg.', desc: 'Structures, Geo & Surveying' },
+  AIML: { name: 'AI & Machine Learning', desc: 'Neural Nets, NLP & Vision' },
+  DS:   { name: 'Data Science', desc: 'Stats, Big Data & Analytics' },
+  CHE:  { name: 'Chemical Engg.', desc: 'Process, Kinetics & Transport' },
+};
 
 /**
  * Truncates a string to the given max length and appends an ellipsis.

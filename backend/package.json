@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
+    "clean-port": "node scripts/cleanPort.js",
+    "test-db": "node test-db.js",
+    "migrate:atlas": "node scripts/migrateLocalToAtlas.js",
     "seed": "node seed/seedSubjects.js",
     "seed:all": "node seed/seedAllSubjects.js",
     "set-admin": "node scripts/setAdmin.js",
-    "repair-resources": "node scripts/repairResources.js"
+    "repair-resources": "node scripts/repairResources.js",
+    "test-cloudinary": "node test-cloudinary.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -6,6 +6,7 @@ import morgan from 'morgan';
 import mongoose from 'mongoose';
 
 import { connectDB } from './config/db.js';
+import { verifyCloudinaryConfig } from './config/cloudinary.js';
 import authRoutes     from './routes/authRoutes.js';
 import subjectRoutes  from './routes/subjectRoutes.js';
 import resourceRoutes from './routes/resourceRoutes.js';
@@ -139,9 +140,20 @@ const PORT = process.env.PORT || 5000;
 
 const start = async () => {
   try {
+    verifyCloudinaryConfig();
     await connectDB();
-    app.listen(PORT, '0.0.0.0', () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Server running on port ${PORT} (host: 0.0.0.0)`);
+    });
+
+    server.on('error', (err) => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`\n❌ Port ${PORT} is already in use by another process.`);
+        console.error(`💡 To free port ${PORT}, run: npm run clean-port\n`);
+      } else {
+        console.error('❌ Server error:', err.message);
+      }
+      process.exit(1);
     });
   } catch (err) {
     console.error('❌ Failed to start server:', err.message);
@@ -154,7 +166,12 @@ process.on('unhandledRejection', (reason) => {
 });
 
 process.on('uncaughtException', (err) => {
-  console.error('❌ Uncaught Exception:', err);
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\n❌ Port ${PORT} is already in use by another process.`);
+    console.error(`💡 To free port ${PORT}, run: npm run clean-port\n`);
+  } else {
+    console.error('❌ Uncaught Exception:', err);
+  }
   process.exit(1);
 });
 

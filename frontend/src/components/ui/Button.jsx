@@ -1,14 +1,19 @@
 // src/components/ui/Button.jsx
 const VARIANTS = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 disabled:bg-brand-300',
+  primary:
+    'bg-[#FACC15] text-[#09090B] hover:bg-[#EAB308] active:bg-[#CA8A04] shadow-sm disabled:bg-[#FEF08A] disabled:text-stone-500',
+  dark:
+    'bg-[#18181B] text-[#FAF9F5] hover:bg-[#27272A] active:bg-[#09090B] shadow-sm disabled:bg-stone-400',
   secondary:
-    'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 active:bg-slate-100 disabled:text-slate-400',
-  ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 active:bg-slate-200',
-  danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
+    'bg-[#FFFDF8] text-[#111113] border border-[#E7E4DC] hover:bg-[#F5F3EE] hover:border-stone-300 active:bg-[#EAE6DC] disabled:text-stone-400',
+  ghost:
+    'bg-transparent text-stone-700 hover:bg-[#F5F3EE] active:bg-[#EAE6DC]',
+  danger:
+    'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 disabled:bg-red-300',
 };
 
 const SIZES = {
-  sm: 'h-9 px-3 text-sm',
+  sm: 'h-9 px-3.5 text-xs sm:text-sm',
   md: 'h-11 px-4 text-sm',
   lg: 'h-12 px-6 text-base',
 };
@@ -27,9 +32,9 @@ const Button = ({
     type={type}
     disabled={loading || props.disabled}
     className={[
-      'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition disabled:cursor-not-allowed',
-      VARIANTS[variant],
-      SIZES[size],
+      'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FACC15] active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100',
+      VARIANTS[variant] ?? VARIANTS.primary,
+      SIZES[size] ?? SIZES.md,
       fullWidth ? 'w-full' : '',
       className,
     ].join(' ')}

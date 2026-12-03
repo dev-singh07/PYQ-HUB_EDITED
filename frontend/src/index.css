@@ -1,38 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #d9e5ff;
-  --color-brand-200: #bcd0ff;
-  --color-brand-300: #8eb0ff;
-  --color-brand-400: #5985ff;
-  --color-brand-500: #3560f7;
-  --color-brand-600: #2140e4;
-  --color-brand-700: #1b31c9;
-  --color-brand-800: #1c2da2;
-  --color-brand-900: #1c2d80;
+  /* Primary / Dominant: Deep Black / Charcoal */
+  --color-charcoal-950: #09090B;
+  --color-charcoal-900: #111113;
+  --color-charcoal-800: #18181B;
+  --color-charcoal-700: #27272A;
 
-  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Secondary: Warm Off-White / Cream */
+  --color-cream-50: #FFFDF8;
+  --color-cream-100: #FAF9F5;
+  --color-cream-200: #F5F3EE;
+  --color-cream-300: #E7E4DC;
+
+  /* Accent: Yellow */
+  --color-accent-400: #FFD60A;
+  --color-accent-500: #FACC15;
+  --color-accent-600: #EAB308;
+
+  /* Legacy brand alias mapped to charcoal/accent for compatibility */
+  --color-brand-50: #FEFCE8;
+  --color-brand-100: #FEF9C3;
+  --color-brand-200: #FEF08A;
+  --color-brand-300: #FDE047;
+  --color-brand-400: #FACC15;
+  --color-brand-500: #EAB308;
+  --color-brand-600: #18181B;
+  --color-brand-700: #09090B;
+  --color-brand-800: #111113;
+  --color-brand-900: #09090B;
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
   }
   body {
-    background-color: var(--color-slate-50);
-    color: var(--color-slate-900);
+    background-color: #FAF9F5;
+    color: #111113;
     -webkit-font-smoothing: antialiased;
     font-family: var(--font-sans);
+    overflow-x: hidden;
   }
 }
 
 @layer components {
   .card {
     border-radius: 1rem;
-    border: 1px solid var(--color-slate-200);
-    background-color: white;
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    border: 1px solid #E7E4DC;
+    background-color: #FFFDF8;
+    box-shadow: 0 1px 2px 0 rgb(9 9 11 / 0.04);
+  }
+  .card-dark {
+    border-radius: 1rem;
+    border: 1px solid #27272A;
+    background-color: #111113;
+    color: #FAF9F5;
   }
   .chip {
     display: inline-flex;
@@ -40,13 +66,22 @@
     border-radius: 9999px;
     padding: 0.25rem 0.75rem;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
+    line-height: 1.2;
   }
   .skeleton {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation: pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     border-radius: 0.5rem;
-    background-color: var(--color-slate-200);
+    background-color: #EAE6DC;
   }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes pulse {

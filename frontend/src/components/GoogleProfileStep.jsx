@@ -27,25 +27,24 @@ const GoogleProfileStep = ({ googleUser, onComplete, onCancel }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
-      <div className="card w-full max-w-sm space-y-5 p-6 shadow-xl">
-        {/* Header */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/60 px-4 backdrop-blur-sm">
+      <div className="card w-full max-w-sm space-y-5 p-6 shadow-2xl">
         <div className="flex items-center gap-3">
           {googleUser?.photoURL && (
             <img
               src={googleUser.photoURL}
               alt=""
-              className="h-10 w-10 rounded-full ring-2 ring-brand-200"
+              className="h-11 w-11 rounded-full ring-2 ring-[#FACC15]"
             />
           )}
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-slate-900">{googleUser?.displayName}</p>
-            <p className="truncate text-xs text-slate-500">{googleUser?.email}</p>
+            <p className="truncate text-sm font-bold text-[#111113]">{googleUser?.displayName}</p>
+            <p className="truncate text-xs text-stone-500">{googleUser?.email}</p>
           </div>
         </div>
 
-        <p className="text-sm text-slate-600">
-          Almost there! Tell us a bit about your studies so we can show you the right content.
+        <p className="text-sm text-stone-600">
+          Almost there! Tell us your branch and semester so we can personalize your archive.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -63,7 +62,7 @@ const GoogleProfileStep = ({ googleUser, onComplete, onCancel }) => {
           </div>
 
           {error && (
-            <div className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{error}</div>
+            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{error}</div>
           )}
 
           <div className="flex gap-2">

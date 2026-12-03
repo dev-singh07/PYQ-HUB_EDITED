@@ -1,6 +1,7 @@
 // src/App.jsx
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar          from './components/Navbar.jsx';
+import MobileNav       from './components/MobileNav.jsx';
 import ProtectedRoute  from './components/ProtectedRoute.jsx';
 import Login           from './pages/Login.jsx';
 import Signup          from './pages/Signup.jsx';
@@ -17,9 +18,9 @@ import NotFound        from './pages/NotFound.jsx';
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#FAF9F5] text-[#111113]">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-4 pb-16 pt-5">
+      <main className="mx-auto max-w-6xl px-4 pb-24 pt-5 sm:pb-16 sm:pt-6">
         <Routes>
           {/* ── Public auth routes ─────────────────────────────────── */}
           <Route path="/login"           element={<Login />} />
@@ -27,13 +28,13 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password"  element={<ResetPassword />} />
 
-          {/* ── Public browsing (Phase 2: unauthenticated users can browse) ─ */}
-          <Route path="/"                          element={<Home />} />
+          {/* ── Public browsing ────────────────────────────────────── */}
+          <Route path="/"                           element={<Home />} />
           <Route path="/semester/:branch/:semester" element={<SemesterPage />} />
           <Route path="/subject/:subjectId"         element={<SubjectPage />} />
           <Route path="/u/:userId"                  element={<UserProfile />} />
 
-          {/* ── Protected: require login ──────────────────────────────── */}
+          {/* ── Protected: require login ───────────────────────────── */}
           <Route path="/profile" element={
             <ProtectedRoute><Profile /></ProtectedRoute>
           } />
@@ -44,11 +45,12 @@ function App() {
             <ProtectedRoute adminOnly><AdminPanel /></ProtectedRoute>
           } />
 
-          {/* ── 404 ─────────────────────────────────────────────────── */}
+          {/* ── 404 ────────────────────────────────────────────────── */}
           <Route path="/404" element={<NotFound />} />
           <Route path="*"    element={<Navigate to="/404" replace />} />
         </Routes>
       </main>
+      <MobileNav />
     </div>
   );
 }

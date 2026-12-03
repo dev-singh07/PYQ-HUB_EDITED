@@ -1,8 +1,8 @@
 // backend/utils/token.js
 import jwt from 'jsonwebtoken';
 
-export const signToken = (userId) =>
-  jwt.sign({ id: String(userId) }, process.env.JWT_SECRET, {
+export const signToken = (userId, role = 'user') =>
+  jwt.sign({ id: String(userId), role }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
 

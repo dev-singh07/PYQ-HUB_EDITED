@@ -82,7 +82,8 @@ export const setAdminRole = asyncHandler(async (req, res) => {
   if (!mongoose.isValidObjectId(id)) throw ApiError.badRequest('Invalid user id');
 
   const { isAdmin } = req.body ?? {};
-  const user = await User.findByIdAndUpdate(id, { isAdmin: Boolean(isAdmin) }, { new: true });
+  const nextAdmin = Boolean(isAdmin);
+  const user = await User.findByIdAndUpdate(id, { isAdmin: nextAdmin, role: nextAdmin ? 'admin' : 'user' }, { new: true });
   if (!user) throw ApiError.notFound('User not found');
 
   res.json({ success: true, user: user.toPublicJSON() });

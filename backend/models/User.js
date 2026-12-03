@@ -4,6 +4,10 @@ import bcrypt from 'bcryptjs';
 
 const BRANCHES = ['CSE', 'IT', 'ECE', 'EE', 'ME', 'CE', 'CHE', 'AIML', 'DS'];
 
+export const DEFAULT_ADMIN_EMAIL = 'devsingh07.java@gmail.com';
+export const isDefaultAdminEmail = (email) =>
+  String(email || '').trim().toLowerCase() === DEFAULT_ADMIN_EMAIL;
+
 const userSchema = new mongoose.Schema(
   {
     name: {
@@ -58,12 +62,13 @@ const userSchema = new mongoose.Schema(
     },
 
     // ── Stats ─────────────────────────────────────────────────
-    uploadsCount:    { type: Number, default: 0, min: 0 },
-    upvotesReceived: { type: Number, default: 0, min: 0 },
+    uploadsCount:      { type: Number, default: 0, min: 0 },
+    upvotesReceived:   { type: Number, default: 0, min: 0 },
     downloadsReceived: { type: Number, default: 0, min: 0 },
 
     // ── Role ──────────────────────────────────────────────────
     isAdmin: { type: Boolean, default: false },
+    role:    { type: String, enum: ['user', 'admin'], default: 'user' },
 
     // ── Bookmarks (Phase 7) ───────────────────────────────────
     bookmarks: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Resource' }],
@@ -76,7 +81,15 @@ const userSchema = new mongoose.Schema(
 );
 
 // Hash password before save (only when it is set and has changed)
+// Also enforce default admin role and keep isAdmin/role synchronized
 userSchema.pre('save', async function hashPassword(next) {
+  if (isDefaultAdminEmail(this.email)) {
+    this.isAdmin = true;
+    this.role = 'admin';
+  } else {
+    this.role = this.isAdmin ? 'admin' : 'user';
+  }
+
   if (!this.password || !this.isModified('password')) return next();
   this.password = await bcrypt.hash(this.password, 12);
   next();
@@ -88,20 +101,22 @@ userSchema.methods.comparePassword = function (candidate) {
 };
 
 userSchema.methods.toPublicJSON = function () {
+  const isAdmin = Boolean(this.isAdmin || isDefaultAdminEmail(this.email));
   return {
-    _id:              this._id,
-    name:             this.name,
-    email:            this.email,
-    avatarUrl:        this.avatarUrl,
-    branch:           this.branch,
-    semester:         this.semester,
-    authProvider:     this.authProvider,
-    uploadsCount:     this.uploadsCount,
-    upvotesReceived:  this.upvotesReceived,
-    downloadsReceived:this.downloadsReceived,
-    isAdmin:          this.isAdmin,
-    bookmarks:        this.bookmarks,
-    createdAt:        this.createdAt,
+    _id:               this._id,
+    name:              this.name,
+    email:             this.email,
+    avatarUrl:         this.avatarUrl,
+    branch:            this.branch,
+    semester:          this.semester,
+    authProvider:      this.authProvider,
+    uploadsCount:      this.uploadsCount,
+    upvotesReceived:   this.upvotesReceived,
+    downloadsReceived: this.downloadsReceived,
+    isAdmin,
+    role:              isAdmin ? 'admin' : 'user',
+    bookmarks:         this.bookmarks,
+    createdAt:         this.createdAt,
   };
 };
 

@@ -8,7 +8,7 @@ const SubjectGrid = ({ subjects = [], counts = {} }) => {
       <EmptyState
         icon="📚"
         title="No subjects yet"
-        description="Subjects for this branch and semester haven't been added. Run the seed script on the backend."
+        description="Subjects for this branch and semester haven't been added yet."
       />
     );
   }

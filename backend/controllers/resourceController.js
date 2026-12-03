@@ -162,11 +162,17 @@ export const createResource = asyncHandler(async (req, res) => {
       timeout: 120000,
     });
   } catch (cloudErr) {
-    console.error('❌ Cloudinary upload error:', cloudErr);
+    console.error('❌ Cloudinary upload error:', cloudErr.message || cloudErr);
     if (cloudErr.http_code === 400 && cloudErr.message?.includes('File size too large')) {
       throw ApiError.badRequest(
         `Cloudinary storage limit reached: ${cloudErr.message}. The Cloudinary account Free plan caps individual files at 10 MB. A Cloudinary plan upgrade or account limit extension is required for larger files.`
       );
+    }
+    if (cloudErr.http_code === 401) {
+      throw new ApiError(502, 'Cloudinary authentication failed (Invalid Signature). Verify CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.');
+    }
+    if (cloudErr.http_code === 403) {
+      throw new ApiError(502, 'Cloudinary upload forbidden: the configured API key lacks "create" (upload) permissions.');
     }
     throw new ApiError(cloudErr.http_code || 502, cloudErr.message || 'Cloudinary upload failed');
   }

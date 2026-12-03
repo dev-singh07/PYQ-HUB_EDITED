@@ -9,7 +9,7 @@ const UploadHistory = ({
   onDeleted,
 }) => (
   <section>
-    <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
+    <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">
       Upload history
     </h2>
     <ResourceList

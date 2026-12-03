@@ -375,13 +375,13 @@ const AdminUploadModal = ({ open, onClose, onUploaded }) => {
         {/* ── Progress Bar ────────────────────────────────────────────── */}
         {submitting && progress > 0 && (
           <div className="space-y-1">
-            <div className="flex justify-between text-xs text-slate-500">
+            <div className="flex justify-between text-xs font-semibold text-stone-600">
               <span>Uploading to Cloudinary…</span>
               <span>{progress}%</span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#E7E4DC]">
               <div
-                className="h-full bg-brand-600 transition-all duration-200"
+                className="h-full bg-[#FACC15] transition-all duration-200"
                 style={{ width: `${progress}%` }}
               />
             </div>

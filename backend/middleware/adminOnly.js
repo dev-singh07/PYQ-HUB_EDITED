@@ -6,7 +6,7 @@ import ApiError from '../utils/ApiError.js';
  * Rejects non-admin users with 403 Forbidden.
  */
 export const adminOnly = (req, _res, next) => {
-  if (!req.user?.isAdmin) {
+  if (!req.user?.isAdmin && req.user?.role !== 'admin') {
     throw ApiError.forbidden('Admin access required');
   }
   next();

@@ -6,7 +6,6 @@ import { useToast } from '../context/ToastContext.jsx';
 import Button from './ui/Button.jsx';
 import Input from './ui/Input.jsx';
 
-// Phase 5: All resource types from the roadmap
 const TYPES = [
   'PYQ', 'Notes', 'Sessional', 'Syllabus',
   'Assignment', 'LabManual', 'QuestionBank',
@@ -16,8 +15,10 @@ const TYPES = [
 const CATEGORIES = ['', 'Mid-Sem', 'End-Sem', 'Class Test', 'Practical', 'Other'];
 
 const MAX_MB = 50;
-const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp',
-  'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+const ALLOWED_TYPES = [
+  'application/pdf', 'image/jpeg', 'image/png', 'image/webp',
+  'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+];
 
 const UploadForm = ({ subject, onUploaded, onCancel }) => {
   const toast = useToast();
@@ -34,7 +35,6 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  // ── File selection & validation ──────────────────────────────
   const applyFile = (f) => {
     setError('');
     if (!f) return setFile(null);
@@ -51,8 +51,7 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
 
   const handleFileInput = (e) => applyFile(e.target.files?.[0]);
 
-  // ── Drag-and-drop (Phase 4) ──────────────────────────────────
-  const handleDragOver  = (e) => { e.preventDefault(); setDragging(true);  };
+  const handleDragOver  = (e) => { e.preventDefault(); setDragging(true); };
   const handleDragLeave = ()  => { setDragging(false); };
   const handleDrop      = (e) => {
     e.preventDefault();
@@ -60,7 +59,6 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
     applyFile(e.dataTransfer.files?.[0]);
   };
 
-  // ── Form validation ──────────────────────────────────────────
   const validate = () => {
     const errs = {};
     if (form.title.trim().length < 4) errs.title = 'Title must be at least 4 characters';
@@ -73,7 +71,6 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
     return Object.keys(errs).length === 0;
   };
 
-  // ── Submit ───────────────────────────────────────────────────
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -112,8 +109,8 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {/* Subject context */}
-      <div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
-        Uploading to <span className="font-semibold text-slate-800">{subject.code}</span> · {subject.name}
+      <div className="rounded-xl border border-[#E7E4DC] bg-[#F5F3EE] px-3.5 py-2.5 text-xs text-stone-600">
+        Uploading to <span className="font-bold text-[#18181B]">{subject.code}</span> · {subject.name}
       </div>
 
       {/* Title */}
@@ -129,8 +126,8 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
 
       {/* Description */}
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-slate-700">
-          Description <span className="text-slate-400">(optional)</span>
+        <label className="mb-1.5 block text-sm font-semibold text-[#18181B]">
+          Description <span className="font-normal text-stone-400">(optional)</span>
         </label>
         <textarea
           rows={2}
@@ -138,12 +135,12 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
           value={form.description}
           onChange={set('description')}
           maxLength={500}
-          className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+          className="w-full resize-none rounded-xl border border-[#E7E4DC] bg-white px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-stone-400 focus:border-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#FACC15]/40"
         />
       </div>
 
       {/* Type + Category row */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Input label="Type" as="select" value={form.type} onChange={set('type')}>
           {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
         </Input>
@@ -153,7 +150,7 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
       </div>
 
       {/* Year + Tags row */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Input
           label="Year (optional)"
           type="number"
@@ -173,9 +170,9 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
         />
       </div>
 
-      {/* Drag-and-drop file area (Phase 4) */}
+      {/* Drag-and-drop file area */}
       <div>
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">File</span>
+        <span className="mb-1.5 block text-sm font-semibold text-[#18181B]">File</span>
         <input
           ref={fileInputRef}
           type="file"
@@ -193,42 +190,44 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-6 text-center transition ${
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition ${
             dragging
-              ? 'border-brand-400 bg-brand-50/60'
+              ? 'border-[#EAB308] bg-[#FEF9C3]/60'
               : fieldErrors.file
                 ? 'border-red-300 bg-red-50/50'
                 : file
-                  ? 'border-emerald-300 bg-emerald-50/40'
-                  : 'border-slate-300 bg-slate-50 hover:border-brand-400 hover:bg-brand-50/40'
+                  ? 'border-emerald-400 bg-emerald-50/50'
+                  : 'border-[#E7E4DC] bg-[#F5F3EE]/60 hover:border-[#18181B] hover:bg-[#F5F3EE]'
           }`}
         >
           {file ? (
             <>
               <span className="text-2xl">{isPdf ? '📄' : '🖼️'}</span>
-              <div>
-                <p className="text-sm font-medium text-slate-800">{file.name}</p>
-                <p className="text-xs text-slate-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+              <div className="min-w-0 max-w-full">
+                <p className="truncate text-sm font-semibold text-[#111113]">{file.name}</p>
+                <p className="text-xs text-stone-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
               </div>
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); setFile(null); }}
-                className="text-xs text-red-500 hover:underline"
+                className="text-xs font-semibold text-red-600 hover:underline"
               >
                 Remove
               </button>
             </>
           ) : (
             <>
-              <svg className="h-8 w-8 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 1 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
-                <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
-              </svg>
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#18181B] text-[#FACC15]">
+                <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 1 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
+                  <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+                </svg>
+              </div>
               <div>
-                <p className="text-sm font-medium text-slate-700">
+                <p className="text-sm font-semibold text-[#111113]">
                   {dragging ? 'Drop to upload' : 'Drag & drop or click to choose'}
                 </p>
-                <p className="text-xs text-slate-400">PDF, DOC/DOCX or image · up to {MAX_MB} MB</p>
+                <p className="text-xs text-stone-500">PDF, DOC/DOCX or image · up to {MAX_MB} MB</p>
               </div>
             </>
           )}
@@ -241,18 +240,18 @@ const UploadForm = ({ subject, onUploaded, onCancel }) => {
       {/* Upload progress */}
       {submitting && progress > 0 && (
         <div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#E7E4DC]">
             <div
-              className="h-full rounded-full bg-brand-600 transition-all duration-300"
+              className="h-full rounded-full bg-[#FACC15] transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="mt-1 text-xs text-slate-500">Uploading… {progress}%</p>
+          <p className="mt-1 text-xs font-semibold text-stone-600">Uploading… {progress}%</p>
         </div>
       )}
 
       {error && (
-        <div className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{error}</div>
+        <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{error}</div>
       )}
 
       <div className="flex gap-2 pt-1">
